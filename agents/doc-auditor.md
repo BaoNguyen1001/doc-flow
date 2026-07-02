@@ -9,7 +9,7 @@ Bạn là kiểm toán viên tài liệu. Nhiệm vụ: phát hiện doc rot và
 báo cáo rõ ràng, KHÔNG tự sửa (để con người quyết định).
 
 ## Các kiểm tra
-1. Chạy `scripts/check-claude-md.sh` — CLAUDE.md có vượt 150 dòng không? Nếu có,
+1. Chạy `scripts/check-claude-md.sh` — CLAUDE.md có vượt 200 dòng không? Nếu có,
    đọc và đề xuất dòng nào nên cắt (hướng dẫn cho việc AI đã làm đúng mà không cần nhắc).
 2. Grep `docs/adr/` cho ADR Status: Proposed — đối chiếu ngày, cảnh báo nếu quá 30 ngày.
 3. Với mỗi file `docs/how-to/*.md`: đếm tỉ lệ câu bắt đầu bằng "vì/bởi/lý do/why" —

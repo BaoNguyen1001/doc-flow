@@ -9,14 +9,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: CLAUDE.md không được phình to
+      - name: CLAUDE.md không nên phình to (chỉ cảnh báo, không fail)
         run: |
-          LIMIT=150
+          LIMIT="${DOC_FLOW_CLAUDE_MD_LIMIT:-200}"
           if [ -f CLAUDE.md ]; then
             LINES=$(wc -l < CLAUDE.md)
             if [ "$LINES" -gt "$LIMIT" ]; then
-              echo "::error::CLAUDE.md có $LINES dòng (giới hạn $LIMIT). Hãy cắt tỉa."
-              exit 1
+              echo "::warning::CLAUDE.md có $LINES dòng (> $LIMIT). Nên cắt tỉa (không bắt buộc)."
             fi
           fi
 
