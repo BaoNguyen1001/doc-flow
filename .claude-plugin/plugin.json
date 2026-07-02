@@ -1,0 +1,12 @@
+{
+  "name": "doc-flow",
+  "version": "0.1.0",
+  "description": "Tự động hóa vòng đời tài liệu cho team dùng AI coding: ADR, Diátaxis, living-spec handoff, llms.txt retrieval và doc-gate enforcement.",
+  "author": {
+    "name": "Bảo",
+    "url": "https://github.com/your-org"
+  },
+  "repository": "https://github.com/your-org/doc-flow",
+  "license": "MIT",
+  "keywords": ["documentation", "adr", "diataxis", "workflow", "governance"]
+}

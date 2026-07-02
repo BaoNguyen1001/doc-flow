@@ -1,0 +1,47 @@
+name: doc-gate
+on: [pull_request]
+
+jobs:
+  doc-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: CLAUDE.md không được phình to
+        run: |
+          LIMIT=150
+          if [ -f CLAUDE.md ]; then
+            LINES=$(wc -l < CLAUDE.md)
+            if [ "$LINES" -gt "$LIMIT" ]; then
+              echo "::error::CLAUDE.md có $LINES dòng (giới hạn $LIMIT). Hãy cắt tỉa."
+              exit 1
+            fi
+          fi
+
+      - name: Thay đổi kiến trúc phải kèm ADR
+        run: |
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$CHANGED" | grep -Eq 'package\.json|schema|migration|navigation|\.mcp\.json'; then
+            if ! echo "$CHANGED" | grep -q 'docs/adr/'; then
+              echo "::error::Có thay đổi kiến trúc nhưng thiếu ADR trong docs/adr/. Chạy /doc-flow:adr."
+              exit 1
+            fi
+          fi
+
+      - name: Không còn handoff active
+        run: |
+          SCAN_DIR=.doc-flow
+          if [ ! -d "$SCAN_DIR" ]; then
+            echo "Bỏ qua: chưa có thư mục $SCAN_DIR (repo chưa chạy /doc-flow:init)."
+            exit 0
+          fi
+          # Quét cả cây .doc-flow/, không hardcode subfolder, để không lệch với init.
+          ACTIVE=$(grep -rl 'status: active' "$SCAN_DIR" 2>/dev/null || true)
+          if [ -n "$ACTIVE" ]; then
+            echo "::error::Còn handoff status:active. Đổi sang done trước khi merge:"
+            echo "$ACTIVE"
+            exit 1
+          fi
+          echo "OK: không có handoff active trong $SCAN_DIR."

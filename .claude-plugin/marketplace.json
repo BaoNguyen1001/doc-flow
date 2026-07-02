@@ -1,0 +1,13 @@
+{
+  "name": "doc-flow-dev",
+  "owner": {
+    "name": "your-org"
+  },
+  "plugins": [
+    {
+      "name": "doc-flow",
+      "source": "./",
+      "description": "Documentation workflow automation cho AI-assisted teams."
+    }
+  ]
+}

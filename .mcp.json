@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${CLAUDE_PROJECT_DIR}/docs",
+        "${CLAUDE_PROJECT_DIR}/.doc-flow"
+      ],
+      "description": "Truy cập có phạm vi vào docs/ và .doc-flow/ để agent đọc/ghi tài liệu an toàn."
+    },
+    "git": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-git", "--repository", "${CLAUDE_PROJECT_DIR}"],
+      "description": "Đọc lịch sử git để tracing quyết định và đối chiếu handoff với branch."
+    }
+  }
+}
