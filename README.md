@@ -45,7 +45,14 @@ Dùng `/doc-flow:feature` chỉ khi bạn muốn doc-flow điều phối trọn 
 ### Hooks (tự động, deterministic)
 - `SessionStart` → nạp bản đồ `llms.txt` + handoff active vào đầu context.
 - `PostToolUse` (Edit/Write) → phát hiện thay đổi kiến trúc, nhắc tạo ADR.
-- `Stop` → chặn kết thúc phiên nếu còn doc-gate chưa thỏa (exit code 2).
+- `Stop` → kiểm doc-gate khi kết thúc phiên. Chặn **tối đa một lần** (đọc
+  `stop_hook_active` để chống lặp vô hạn); khi thiếu ADR cho thay đổi kiến trúc,
+  yêu cầu agent **tự viết ADR** (qua subagent `adr-writer`) thay vì đợi người dùng.
+
+Biến môi trường tinh chỉnh Stop hook:
+- `DOC_FLOW_CLAUDE_MD_LIMIT` (mặc định `200`) — ngưỡng dòng CLAUDE.md (chỉ cảnh báo).
+- `DOC_FLOW_ADR_GATE` (mặc định `auto`) — `auto`: chặn 1 lần & tự viết ADR; `warn`:
+  chỉ nhắc, không chặn; `off`: tắt kiểm tra ADR.
 
 ### MCP servers
 - `filesystem` — truy cập có phạm vi vào `docs/` và `.doc-flow/`.
