@@ -8,7 +8,7 @@ argument-hint: (không cần tham số)
 Ủy thác cho subagent `doc-auditor` chạy full kiểm tra và trả về báo cáo.
 
 Các mục kiểm tra:
-1. **CLAUDE.md phình to** — chạy `scripts/check-claude-md.sh`. Cảnh báo nếu > 150 dòng.
+1. **CLAUDE.md phình to** — chạy `scripts/check-claude-md.sh`. Chỉ cảnh báo (không bắt buộc) nếu > 200 dòng.
    Đề xuất dòng nào nên cắt (thứ AI đã tự làm đúng mà không cần nhắc).
 2. **ADR quá hạn / mồ côi** — ADR ở trạng thái Proposed quá 30 ngày, hoặc bị code
    thay đổi nhưng chưa Superseded.
