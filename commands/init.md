@@ -10,10 +10,12 @@ Dựng bộ khung tài liệu chuẩn trong repo hiện tại. Chỉ chạy nế
 ## Việc cần làm
 1. Tạo cây thư mục:
    ```
-   docs/adr/  docs/tutorials/  docs/how-to/  docs/reference/  docs/explanation/
+   docs/adr/  docs/specs/  docs/spikes/  docs/tutorials/  docs/how-to/  docs/reference/  docs/explanation/
    .doc-flow/handoffs/  .doc-flow/skills/
    ```
 2. Tạo `docs/adr/0001-record-architecture-decisions.md` (ADR khởi đầu, Status: Accepted).
+   Để `docs/specs/` và `docs/spikes/` rỗng — spec tạo khi cần qua `/doc-flow:spec`,
+   spike tạo khi cần qua `/doc-flow:spike`.
 3. Tạo `CLAUDE.md` gốc từ `templates/claude-md.md` — dưới 100 dòng, chỉ gồm stack,
    lệnh build/test, quy ước đặt tên, các lỗi AI hay mắc.
 4. Tạo `llms.txt` rỗng có cấu trúc, và `docs/_index.md` rỗng.

@@ -10,14 +10,15 @@ thành một ADR đúng chuẩn Nygard, ngắn gọn, để người sau hiểu 
 
 ## Quy trình
 1. Kích hoạt skill `adr-authoring` để nắm format và nguyên tắc.
-2. Chạy `scripts/next-adr-number.sh` để lấy số ADR.
+2. Chạy `scripts/new-doc-id.sh` (không tham số) để lấy ID ngắn `<ts>-<rnd>` — dùng cho
+   tên file (`<ID>-<slug>.md`), heading (`ADR-<ID>`) và mọi cross-ref.
 3. Xác định phạm vi: MỘT quyết định duy nhất. Nếu context chứa nhiều quyết định,
    tách thành nhiều ADR riêng.
 4. Viết ADR gồm: Title, Status (Proposed), Date, Context (các lực đang tác động),
    Decision (viết ở thì hiện tại: "Chúng ta sẽ..."), Consequences (cả tích cực
    lẫn tiêu cực, cả những quyết định phát sinh cần giải quyết sau).
 5. Nếu supersede ADR cũ: đánh dấu cái cũ, link 2 chiều.
-6. Ghi file vào `docs/adr/<NNNN>-<slug>.md`.
+6. Ghi file vào `docs/adr/<ID>-<slug>.md`.
 
 ## Nguyên tắc
 - Ngắn — vài trang là đủ. Viết theo lối "kim tự tháp ngược": quyết định lên đầu.

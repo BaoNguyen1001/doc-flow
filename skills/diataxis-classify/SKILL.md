@@ -38,6 +38,6 @@ Trộn lẫn các loại là nguyên nhân số một khiến tài liệu khó d
 diataxis: how-to        # tutorial | how-to | reference | explanation
 owner: "@ten-nguoi"
 reviewed: 2026-07-01
-related-adr: [0007, 0012]
+related-adr: [20260703T151044Z-k4f2, 20260703T152233Z-m9x1]
 ---
 ```

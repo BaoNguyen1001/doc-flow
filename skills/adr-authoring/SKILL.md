@@ -21,10 +21,10 @@ KHÔNG dùng ADR như changelog hay thay commit message.
 
 ## Format (dựa trên Nygard 2011)
 ```markdown
-# ADR-NNNN: <tiêu đề ngắn, rõ>
+# ADR-<ID>: <tiêu đề ngắn, rõ>
 
 ## Status
-Proposed | Accepted | Deprecated | Superseded by ADR-XXXX
+Proposed | Accepted | Deprecated | Superseded by ADR-<ID>
 
 ## Date
 YYYY-MM-DD
@@ -48,10 +48,11 @@ cần giải quyết sau, và link tới ADR liên quan.
 ## Nguyên tắc bất biến (quan trọng cho tracing)
 - Vòng đời: Proposed → Accepted → Deprecated/Superseded.
 - Khi đã Accepted, KHÔNG sửa nội dung. Muốn đổi → viết ADR mới supersede cái cũ,
-  đánh dấu cái cũ `Superseded by ADR-XXXX`, link 2 chiều.
+  đánh dấu cái cũ `Superseded by ADR-<ID>`, link 2 chiều.
 - Một ADR = một quyết định. Đừng gộp.
 - Lưu trong source control, cùng repo với code (`docs/adr/`), đặt tên
-  `NNNN-slug.md` với số tăng đơn điệu — để dễ đọc theo thứ tự thời gian.
+  `<timestamp>-<rnd>-slug.md`, sinh bằng `scripts/new-doc-id.sh`; ID phi tập trung
+  chống race, vẫn sort theo thời gian.
 - Viết theo lối "kim tự tháp ngược": kết luận/quyết định lên đầu.
 
 ## Deciders vs owner — KHÔNG nhầm lẫn

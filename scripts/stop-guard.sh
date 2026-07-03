@@ -47,7 +47,7 @@ if [[ "$ADR_GATE" != "off" ]] && git -C "$ROOT" rev-parse >/dev/null 2>&1; then
   if [[ -n "$ARCH_HIT" ]]; then
     ADR_CHANGED="$(echo "$CHANGED" | grep -c 'docs/adr/' || true)"
     if [[ "$ADR_CHANGED" -eq 0 ]]; then
-      MSG="Có thay đổi kiến trúc ('$ARCH_HIT') chưa kèm ADR. HÃY TỰ VIẾT ADR NGAY, đừng đợi người dùng xác nhận: ủy thác cho subagent 'doc-flow:adr-writer' viết docs/adr/<NNNN>-<slug>.md (Status: Proposed) mô tả quyết định vừa rồi, rồi kết thúc. Nếu đây không phải quyết định kiến trúc thật sự thì bỏ qua an toàn."
+      MSG="Có thay đổi kiến trúc ('$ARCH_HIT') chưa kèm ADR. HÃY TỰ VIẾT ADR NGAY, đừng đợi người dùng xác nhận: ủy thác cho subagent 'doc-flow:adr-writer' viết docs/adr/<ID>-<slug>.md (ID từ scripts/new-doc-id.sh, Status: Proposed) mô tả quyết định vừa rồi, rồi kết thúc. Nếu đây không phải quyết định kiến trúc thật sự thì bỏ qua an toàn."
       if [[ "$ADR_GATE" == "auto" ]]; then
         PROBLEMS+=("$MSG")
       else

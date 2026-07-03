@@ -26,7 +26,7 @@ status: active           # active | done | blocked
 branch: feature/xxx
 goal: <mục tiêu 1 câu>
 next-action: <hành động cụ thể kế tiếp>
-depends-on-adr: [0007]   # ADR ràng buộc task này
+depends-on-adr: [20260703T151044Z-k4f2]   # ADR ràng buộc task này
 updated: 2026-07-01
 ---
 

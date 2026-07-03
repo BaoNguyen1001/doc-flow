@@ -29,6 +29,17 @@ jobs:
             fi
           fi
 
+      - name: Feature lớn nên có tech spec (chỉ cảnh báo, không fail)
+        run: |
+          THRESHOLD="${DOC_FLOW_SPEC_FILE_THRESHOLD:-15}"
+          CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          N=$(echo "$CHANGED" | grep -c . || true)
+          if [ "$N" -gt "$THRESHOLD" ]; then
+            if ! echo "$CHANGED" | grep -q 'docs/specs/'; then
+              echo "::warning::PR chạm $N file (> $THRESHOLD) nhưng không kèm tech spec. Cân nhắc /doc-flow:spec để thống nhất thiết kế (không bắt buộc)."
+            fi
+          fi
+
       - name: Không còn handoff active
         run: |
           SCAN_DIR=.doc-flow
