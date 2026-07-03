@@ -1,4 +1,4 @@
-# ADR-NNNN: <tiêu đề ngắn, rõ>
+# ADR-<ID>: <tiêu đề ngắn, rõ>
 
 ## Status
 Proposed
