@@ -74,7 +74,6 @@ Viewer là bản biểu diễn cho *người* của cùng index mà `llms.txt` l
   yêu cầu agent **tự viết ADR** (qua subagent `adr-writer`) thay vì đợi người dùng.
 
 Biến môi trường tinh chỉnh Stop hook:
-- `DOC_FLOW_CLAUDE_MD_LIMIT` (mặc định `200`) — ngưỡng dòng CLAUDE.md (chỉ cảnh báo).
 - `DOC_FLOW_ADR_GATE` (mặc định `auto`) — `auto`: chặn 1 lần & tự viết ADR; `warn`:
   chỉ nhắc, không chặn; `off`: tắt kiểm tra ADR.
 

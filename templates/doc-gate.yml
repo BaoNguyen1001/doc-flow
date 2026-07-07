@@ -9,16 +9,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: CLAUDE.md không nên phình to (chỉ cảnh báo, không fail)
-        run: |
-          LIMIT="${DOC_FLOW_CLAUDE_MD_LIMIT:-200}"
-          if [ -f CLAUDE.md ]; then
-            LINES=$(wc -l < CLAUDE.md)
-            if [ "$LINES" -gt "$LIMIT" ]; then
-              echo "::warning::CLAUDE.md có $LINES dòng (> $LIMIT). Nên cắt tỉa (không bắt buộc)."
-            fi
-          fi
-
       - name: Thay đổi kiến trúc phải kèm ADR
         run: |
           CHANGED=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)

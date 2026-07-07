@@ -8,7 +8,6 @@
 set -euo pipefail
 
 ROOT="${CLAUDE_PROJECT_DIR:-$(pwd)}"
-LIMIT="${DOC_FLOW_CLAUDE_MD_LIMIT:-200}"
 # Chế độ cổng ADR: auto = chặn 1 lần & yêu cầu agent TỰ viết ADR (không đợi confirm);
 #                  warn = chỉ nhắc, không chặn; off = tắt hẳn kiểm tra ADR.
 ADR_GATE="${DOC_FLOW_ADR_GATE:-auto}"
@@ -27,15 +26,7 @@ fi
 PROBLEMS=()   # chặn Stop (exit 2) — chỉ ở lần đầu
 WARNINGS=()   # chỉ nhắc, KHÔNG chặn
 
-# 1. CLAUDE.md phình to — chỉ cảnh báo, không hard-stop (không bắt buộc phải sửa).
-if [[ -f "$ROOT/CLAUDE.md" ]]; then
-  LINES="$(wc -l < "$ROOT/CLAUDE.md")"
-  if (( LINES > LIMIT )); then
-    WARNINGS+=("CLAUDE.md có $LINES dòng (> $LIMIT). Nên cắt tỉa những hướng dẫn không còn cần.")
-  fi
-fi
-
-# 2. Thay đổi kiến trúc chưa kèm ADR.
+# 1. Thay đổi kiến trúc chưa kèm ADR.
 if [[ "$ADR_GATE" != "off" ]] && git -C "$ROOT" rev-parse >/dev/null 2>&1; then
   # Gộp cả file đã sửa (tracked) LẪN file mới tạo (untracked) — ADR vừa viết
   # thường chưa git add, nên diff HEAD một mình sẽ bỏ sót và gate không bao giờ nhả.
@@ -57,7 +48,7 @@ if [[ "$ADR_GATE" != "off" ]] && git -C "$ROOT" rev-parse >/dev/null 2>&1; then
   fi
 fi
 
-# 3. Handoff active còn sót. Quét cả cây .doc-flow/ (không hardcode handoffs/)
+# 2. Handoff active còn sót. Quét cả cây .doc-flow/ (không hardcode handoffs/)
 #    để không lệch nếu init đổi cấu trúc thư mục.
 if [[ -d "$ROOT/.doc-flow" ]]; then
   ACTIVE="$(grep -rl 'status: active' "$ROOT/.doc-flow" 2>/dev/null || true)"

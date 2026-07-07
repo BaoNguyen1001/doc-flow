@@ -16,8 +16,8 @@ Dựng bộ khung tài liệu chuẩn trong repo hiện tại. Chỉ chạy nế
 2. Tạo `docs/adr/0001-record-architecture-decisions.md` (ADR khởi đầu, Status: Accepted).
    Để `docs/specs/` và `docs/spikes/` rỗng — spec tạo khi cần qua `/doc-flow:spec`,
    spike tạo khi cần qua `/doc-flow:spike`.
-3. Tạo `CLAUDE.md` gốc từ `templates/claude-md.md` — dưới 100 dòng, chỉ gồm stack,
-   lệnh build/test, quy ước đặt tên, các lỗi AI hay mắc.
+3. Tạo `CLAUDE.md` gốc từ `templates/claude-md.md` — gồm stack, lệnh build/test,
+   quy ước đặt tên, các lỗi AI hay mắc.
 4. Tạo `llms.txt` rỗng có cấu trúc, và `docs/_index.md` rỗng.
 5. Tạo `.github/workflows/doc-gate.yml` từ `templates/doc-gate.yml`.
 6. Thêm PR template có checkbox "Thay đổi này ảnh hưởng kiến trúc? Nếu có, đính kèm ADR".
